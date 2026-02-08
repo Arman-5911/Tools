@@ -1,23 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
+import Header from "./components/Header";
+import Sidebar from "./components/Sidebar";
+import ImageConverter from "./components/ImageConverter";
+import UnitConverter from "./components/UnitConverter";
+import QRGenerator from "./components/QRGenerator";
+import PDFTools from "./components/PDFTools";
+import TextTools from "./components/TextTools";
+import ColorCodeTools from "./components/ColorCodeTools";
 
 function App() {
+  const [activeTool, setActiveTool] = useState("Image");
+  const [darkMode, setDarkMode] = useState(false);
+
+  const toggleTheme = () => setDarkMode(!darkMode);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className={`App ${darkMode ? "dark" : ""}`}>
+      <Header toggleTheme={toggleTheme} />
+      <div className="container">
+        <Sidebar activeTool={activeTool} setActiveTool={setActiveTool} />
+        <main className="tool-area">
+          {activeTool === "Image" && <ImageConverter />}
+          {activeTool === "Unit" && <UnitConverter />}
+          {activeTool === "QR" && <QRGenerator />}
+          {activeTool === "PDF" && <PDFTools />}
+          {activeTool === "Text" && <TextTools />}
+          {activeTool === "Color" && <ColorCodeTools />}
+        </main>
+      </div>
     </div>
   );
 }

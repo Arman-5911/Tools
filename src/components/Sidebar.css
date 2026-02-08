@@ -1,0 +1,18 @@
+.sidebar {
+  width: 200px;
+  background-color: #2e7d32;
+  min-height: 100vh;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+.tool {
+  padding: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tool.active, .tool:hover {
+  background-color: #4caf50;
+}
